@@ -8,6 +8,7 @@
  *    MACD Histogram inflection + StochRSI turn + VWAP discount + Live Swap Orderflow.
  * 4) Precision Top Exit: Scaled Partial TP (50% at resistance / bearish divergence / overbought exhaustion)
  *    + Breakeven Shield + ATR-Adaptive Trailing Take-Profit + Hard Stop-Loss + 30m Cooldown + Daily Circuit Breaker.
+ * 5) Full RU / EN localization (`lang: 'ru' | 'en'`).
  */
 
 import { analyzeCandles, pctChange } from './ta.mjs';
@@ -42,7 +43,9 @@ export function computeTradeEconomics({
   minNetMarginPct = 0.5,
   buyImpactOverridePct = null,
   sellImpactOverridePct = null,
+  lang = 'ru',
 }) {
+  const en = lang === 'en';
   const maxImp = Math.max(0.5, Math.min(5.0, Number(maxImpactPct) || 3.0));
   const resU = Math.max(0, Number(reserveUsdt) || 0);
   const rawOrder = Math.max(0, Number(orderUsd) || 0);
@@ -66,18 +69,25 @@ export function computeTradeEconomics({
 
   const blockers = [];
   if (resU < 20) {
-    blockers.push(`очень тонкий пул (резерв \$${resU.toFixed(1)} < \$20)`);
+    blockers.push(en
+      ? `very thin pool (reserve $${resU.toFixed(1)} < $20)`
+      : `очень тонкий пул (резерв $${resU.toFixed(1)} < $20)`);
   }
   if (effectiveOrderUsd < 0.5) {
-    blockers.push(`безопасный ордер под пул \$${effectiveOrderUsd.toFixed(2)} < \$0.50`);
+    blockers.push(en
+      ? `pool-safe order $${effectiveOrderUsd.toFixed(2)} < $0.50`
+      : `безопасный ордер под пул $${effectiveOrderUsd.toFixed(2)} < $0.50`);
   }
   if (buyImpactPct > maxImp + 0.15) {
-    blockers.push(`price impact ${buyImpactPct.toFixed(1)}% > макс. ${maxImp.toFixed(1)}%`);
+    blockers.push(en
+      ? `price impact ${buyImpactPct.toFixed(1)}% > max ${maxImp.toFixed(1)}%`
+      : `price impact ${buyImpactPct.toFixed(1)}% > макс. ${maxImp.toFixed(1)}%`);
   }
   if (expectedNetPct < Number(minNetMarginPct || 0.5)) {
-    blockers.push(
-      `издержки круга ${totalRoundTripCostPct.toFixed(1)}% (DEX ${feeRoundTripPct.toFixed(1)}% + impact ${(buyImpactPct + sellImpactPct).toFixed(1)}% + газ ${gasRoundTripPct.toFixed(1)}%) ≥ цель TP +${Number(targetTpPct).toFixed(1)}% (нужен TP ≥ +${Math.ceil(minProfitableTpPct * 10) / 10}%)`
-    );
+    const needTp = Math.ceil(minProfitableTpPct * 10) / 10;
+    blockers.push(en
+      ? `round-trip cost ${totalRoundTripCostPct.toFixed(1)}% (DEX ${feeRoundTripPct.toFixed(1)}% + impact ${(buyImpactPct + sellImpactPct).toFixed(1)}% + gas ${gasRoundTripPct.toFixed(1)}%) ≥ TP target +${Number(targetTpPct).toFixed(1)}% (need TP ≥ +${needTp}%)`
+      : `издержки круга ${totalRoundTripCostPct.toFixed(1)}% (DEX ${feeRoundTripPct.toFixed(1)}% + impact ${(buyImpactPct + sellImpactPct).toFixed(1)}% + газ ${gasRoundTripPct.toFixed(1)}%) ≥ цель TP +${Number(targetTpPct).toFixed(1)}% (нужен TP ≥ +${needTp}%)`);
   }
 
   return {
@@ -115,7 +125,11 @@ export function evaluateStrategy({
   risk = {},
   gasOneLegUsd = 0.5,
   now = Date.now(),
+  lang = 'ru',
 }) {
+  const L = lang === 'en' ? 'en' : 'ru';
+  const en = L === 'en';
+
   const cfg = {
     mode: settings.mode === 'auto' ? 'auto' : 'signal',
     strategy: ['smart', 'sniper', 'dca', 'trend'].includes(settings.strategy) ? settings.strategy : 'smart',
@@ -129,7 +143,7 @@ export function evaluateStrategy({
     maxDailyLossPct: Number(settings.maxDailyLossPct ?? STRATEGY_DEFAULTS.maxDailyLossPct),
   };
 
-  const ta = analyzeCandles(candles, livePrice, { htfCandles, recentTrades });
+  const ta = analyzeCandles(candles, livePrice, { htfCandles, recentTrades, lang: L });
   const price = ta.price || Number(livePrice) || 0;
   const qty = Math.max(0, Number(position.baseQty) || 0);
   const avg = Math.max(0, Number(position.avg) || 0);
@@ -156,6 +170,7 @@ export function evaluateStrategy({
     targetTpPct: cfg.sellRisePct,
     maxImpactPct: cfg.maxImpactPct,
     minNetMarginPct: cfg.minNetMarginPct,
+    lang: L,
   });
 
   const baseResult = {
@@ -196,7 +211,7 @@ export function evaluateStrategy({
   };
 
   if (!(price > 0)) {
-    return { ...baseResult, reason: 'нет актуальной цены пула' };
+    return { ...baseResult, reason: en ? 'no live pool price' : 'нет актуальной цены пула' };
   }
 
   // =========================================================================
@@ -219,7 +234,9 @@ export function evaluateStrategy({
         sellReason: 'stop_loss',
         fraction: splitFrac,
         confidence: 1.0,
-        reason: `Стоп-лосс ${grossPnlPct.toFixed(2)}% ≤ −${cfg.stopLossPct}%${splitFrac < 1 ? ' (частями 50%)' : ''}`,
+        reason: en
+          ? `Stop-Loss ${grossPnlPct.toFixed(2)}% ≤ −${cfg.stopLossPct}%${splitFrac < 1 ? ' (50% split)' : ''}`
+          : `Стоп-лосс ${grossPnlPct.toFixed(2)}% ≤ −${cfg.stopLossPct}%${splitFrac < 1 ? ' (частями 50%)' : ''}`,
         netPnlPct: Number(netPnlPct.toFixed(2)),
         grossPnlPct: Number(grossPnlPct.toFixed(2)),
       };
@@ -236,12 +253,15 @@ export function evaluateStrategy({
     const stochOverbought = ta.stochRsi != null && (ta.stochRsi.bearTurn || ta.stochRsi.overbought);
     const rsiHigh = ta.rsi14 != null && ta.rsi14 >= 74;
     const topSignals = [];
-    if (ta.divergence.bearish) topSignals.push('медвежья дивергенция RSI');
-    if (nearResistance) topSignals.push('сопротивление R1');
-    if (ta.bounce.pinBarBear) topSignals.push('отбой верхней тенью');
-    if (nearUpperBb && rsiHigh) topSignals.push(`перекупленность RSI ${ta.rsi14}`);
-    if (stochOverbought && ta.macd && ta.macd.histFading) topSignals.push('разворот StochRSI/MACD');
-    if (ta.orderflow.pressure === 'dumping') topSignals.push(`слив в ленте (${Math.round((1 - ta.orderflow.buyVolRatio) * 100)}% sell)`);
+    if (ta.divergence.bearish) topSignals.push(en ? 'bearish RSI divergence' : 'медвежья дивергенция RSI');
+    if (nearResistance) topSignals.push(en ? 'R1 resistance' : 'сопротивление R1');
+    if (ta.bounce.pinBarBear) topSignals.push(en ? 'upper-wick rejection' : 'отбой верхней тенью');
+    if (nearUpperBb && rsiHigh) topSignals.push(en ? `overbought RSI ${ta.rsi14}` : `перекупленность RSI ${ta.rsi14}`);
+    if (stochOverbought && ta.macd && ta.macd.histFading) topSignals.push(en ? 'StochRSI/MACD reversal' : 'разворот StochRSI/MACD');
+    if (ta.orderflow.pressure === 'dumping') {
+      const sellShare = Math.round((1 - ta.orderflow.buyVolRatio) * 100);
+      topSignals.push(en ? `sell-tape dump (${sellShare}% sell)` : `слив в ленте (${sellShare}% sell)`);
+    }
 
     // 2) TRAILING TAKE-PROFIT or FIXED TAKE-PROFIT (full 100% exit when peak >= TP and pullback triggers)
     if (cfg.trailingTp) {
@@ -257,7 +277,9 @@ export function evaluateStrategy({
             sellReason: 'trailing_tp',
             fraction: 1.0,
             confidence: 0.96,
-            reason: `Trailing TP: пик +${peakEffective.toFixed(2)}%, откат −${dropFromPeak.toFixed(2)}%${topSignals.length ? ` (${topSignals[0]})` : ''} · чистыми ${netPnlPct >= 0 ? '+' : ''}${netPnlPct.toFixed(2)}%`,
+            reason: en
+              ? `Trailing TP: peak +${peakEffective.toFixed(2)}%, pullback −${dropFromPeak.toFixed(2)}%${topSignals.length ? ` (${topSignals[0]})` : ''} · net ${netPnlPct >= 0 ? '+' : ''}${netPnlPct.toFixed(2)}%`
+              : `Trailing TP: пик +${peakEffective.toFixed(2)}%, откат −${dropFromPeak.toFixed(2)}%${topSignals.length ? ` (${topSignals[0]})` : ''} · чистыми ${netPnlPct >= 0 ? '+' : ''}${netPnlPct.toFixed(2)}%`,
             netPnlPct: Number(netPnlPct.toFixed(2)),
             grossPnlPct: Number(grossPnlPct.toFixed(2)),
           };
@@ -270,7 +292,9 @@ export function evaluateStrategy({
             sellReason: 'partial_sniper_tp',
             fraction: 0.5,
             confidence: 0.92,
-            reason: `Частичная фиксация 50% на хае (+${effectivePnl.toFixed(2)}%): ${topSignals.slice(0, 2).join(' + ')} (остаток под Trailing TP)`,
+            reason: en
+              ? `Partial 50% exit at top (+${effectivePnl.toFixed(2)}%): ${topSignals.slice(0, 2).join(' + ')} (rest on Trailing TP)`
+              : `Частичная фиксация 50% на хае (+${effectivePnl.toFixed(2)}%): ${topSignals.slice(0, 2).join(' + ')} (остаток под Trailing TP)`,
             netPnlPct: Number(netPnlPct.toFixed(2)),
             grossPnlPct: Number(grossPnlPct.toFixed(2)),
           };
@@ -278,7 +302,9 @@ export function evaluateStrategy({
         return {
           ...baseResult,
           action: 'wait',
-          reason: `Trailing TP активен: пик +${peakEffective.toFixed(2)}%, сейчас ${effectivePnl >= 0 ? '+' : ''}${effectivePnl.toFixed(2)}% (выход при откате −${trailCallback.toFixed(1)}%)`,
+          reason: en
+            ? `Trailing TP active: peak +${peakEffective.toFixed(2)}%, now ${effectivePnl >= 0 ? '+' : ''}${effectivePnl.toFixed(2)}% (exit on −${trailCallback.toFixed(1)}% pullback)`
+            : `Trailing TP активен: пик +${peakEffective.toFixed(2)}%, сейчас ${effectivePnl >= 0 ? '+' : ''}${effectivePnl.toFixed(2)}% (выход при откате −${trailCallback.toFixed(1)}%)`,
           netPnlPct: Number(netPnlPct.toFixed(2)),
           grossPnlPct: Number(grossPnlPct.toFixed(2)),
         };
@@ -309,7 +335,9 @@ export function evaluateStrategy({
         sellReason: 'partial_sniper_tp',
         fraction: 0.5,
         confidence: 0.91,
-        reason: `Тонкий частичный выход 50% (+${effectivePnl.toFixed(2)}%): ${topSignals.slice(0, 2).join(' + ')}`,
+        reason: en
+          ? `Precision 50% partial exit (+${effectivePnl.toFixed(2)}%): ${topSignals.slice(0, 2).join(' + ')}`
+          : `Тонкий частичный выход 50% (+${effectivePnl.toFixed(2)}%): ${topSignals.slice(0, 2).join(' + ')}`,
         netPnlPct: Number(netPnlPct.toFixed(2)),
         grossPnlPct: Number(grossPnlPct.toFixed(2)),
       };
@@ -323,7 +351,9 @@ export function evaluateStrategy({
         sellReason: 'breakeven_shield',
         fraction: 1.0,
         confidence: 0.89,
-        reason: `Защита безубытка: был пик +${peakEffective.toFixed(2)}%, закрываем в ${effectivePnl >= 0 ? '+' : ''}${effectivePnl.toFixed(2)}% (${topSignals[0]})`,
+        reason: en
+          ? `Breakeven shield: peaked +${peakEffective.toFixed(2)}%, closing at ${effectivePnl >= 0 ? '+' : ''}${effectivePnl.toFixed(2)}% (${topSignals[0]})`
+          : `Защита безубытка: был пик +${peakEffective.toFixed(2)}%, закрываем в ${effectivePnl >= 0 ? '+' : ''}${effectivePnl.toFixed(2)}% (${topSignals[0]})`,
         netPnlPct: Number(netPnlPct.toFixed(2)),
         grossPnlPct: Number(grossPnlPct.toFixed(2)),
       };
@@ -347,7 +377,7 @@ export function evaluateStrategy({
         return {
           ...baseResult,
           action: 'wait',
-          reason: `DCA отложен: ${econ.blockers[0]}`,
+          reason: en ? `DCA deferred: ${econ.blockers[0]}` : `DCA отложен: ${econ.blockers[0]}`,
           netPnlPct: Number(netPnlPct.toFixed(2)),
           grossPnlPct: Number(grossPnlPct.toFixed(2)),
         };
@@ -358,7 +388,9 @@ export function evaluateStrategy({
         fraction: legFrac,
         orderUsd: econ.effectiveOrderUsd,
         confidence: 0.80,
-        reason: `Умный DCA #${adds + 1}: ${grossPnlPct.toFixed(2)}% (шаг −${dcaStepPct.toFixed(1)}%), RSI ${ta.rsi14 ?? 'n/a'}${ta.divergence.bullish ? ' + дивергенция' : ''}`,
+        reason: en
+          ? `Smart DCA #${adds + 1}: ${grossPnlPct.toFixed(2)}% (step −${dcaStepPct.toFixed(1)}%), RSI ${ta.rsi14 ?? 'n/a'}${ta.divergence.bullish ? ' + divergence' : ''}`
+          : `Умный DCA #${adds + 1}: ${grossPnlPct.toFixed(2)}% (шаг −${dcaStepPct.toFixed(1)}%), RSI ${ta.rsi14 ?? 'n/a'}${ta.divergence.bullish ? ' + дивергенция' : ''}`,
         netPnlPct: Number(netPnlPct.toFixed(2)),
         grossPnlPct: Number(grossPnlPct.toFixed(2)),
       };
@@ -367,7 +399,9 @@ export function evaluateStrategy({
     return {
       ...baseResult,
       action: 'wait',
-      reason: `Держим позицию: ${grossPnlPct >= 0 ? '+' : ''}${grossPnlPct.toFixed(2)}% (чист. ${netPnlPct >= 0 ? '+' : ''}${netPnlPct.toFixed(2)}% · TP +${cfg.sellRisePct}% / SL −${cfg.stopLossPct}%)`,
+      reason: en
+        ? `Holding position: ${grossPnlPct >= 0 ? '+' : ''}${grossPnlPct.toFixed(2)}% (net ${netPnlPct >= 0 ? '+' : ''}${netPnlPct.toFixed(2)}% · TP +${cfg.sellRisePct}% / SL −${cfg.stopLossPct}%)`
+        : `Держим позицию: ${grossPnlPct >= 0 ? '+' : ''}${grossPnlPct.toFixed(2)}% (чист. ${netPnlPct >= 0 ? '+' : ''}${netPnlPct.toFixed(2)}% · TP +${cfg.sellRisePct}% / SL −${cfg.stopLossPct}%)`,
       netPnlPct: Number(netPnlPct.toFixed(2)),
       grossPnlPct: Number(grossPnlPct.toFixed(2)),
     };
@@ -385,7 +419,9 @@ export function evaluateStrategy({
       ...baseResult,
       action: 'wait',
       circuitBreaker: true,
-      reason: `Пауза (лимит дневного убытка): −\$${dailyLossUsd.toFixed(2)} ≥ ${cfg.maxDailyLossPct}% лимита`,
+      reason: en
+        ? `Paused (daily loss limit): −$${dailyLossUsd.toFixed(2)} ≥ ${cfg.maxDailyLossPct}% limit`
+        : `Пауза (лимит дневного убытка): −$${dailyLossUsd.toFixed(2)} ≥ ${cfg.maxDailyLossPct}% лимита`,
     };
   }
 
@@ -396,12 +432,14 @@ export function evaluateStrategy({
     return {
       ...baseResult,
       action: 'wait',
-      reason: `Остывание после стоп-лосса (${leftMin} мин) — защита от серии потерь`,
+      reason: en
+        ? `Post-stop-loss cooldown (${leftMin} min) — preventing loss streak`
+        : `Остывание после стоп-лосса (${leftMin} мин) — защита от серии потерь`,
     };
   }
   const lastTradeAt = Number(risk.lastTradeAt) || 0;
   if (lastTradeAt && now - lastTradeAt < STRATEGY_DEFAULTS.tradeCooldownMs) {
-    return { ...baseResult, action: 'wait', reason: 'Короткая пауза между сделками' };
+    return { ...baseResult, action: 'wait', reason: en ? 'Short cooldown between trades' : 'Короткая пауза между сделками' };
   }
 
   // 3) Need enough OHLCV history
@@ -409,7 +447,9 @@ export function evaluateStrategy({
     return {
       ...baseResult,
       action: 'wait',
-      reason: `Сбор истории свечей (${ta.points}/5) — защита от слепого входа`,
+      reason: en
+        ? `Collecting candle history (${ta.points}/5) — blind-entry guard`
+        : `Сбор истории свечей (${ta.points}/5) — защита от слепого входа`,
     };
   }
 
@@ -418,7 +458,9 @@ export function evaluateStrategy({
     return {
       ...baseResult,
       action: 'wait',
-      reason: `Блок входа (экономика DEX): ${econ.blockers[0]}`,
+      reason: en
+        ? `Entry blocked (DEX economics): ${econ.blockers[0]}`
+        : `Блок входа (экономика DEX): ${econ.blockers[0]}`,
     };
   }
 
@@ -427,16 +469,21 @@ export function evaluateStrategy({
     return {
       ...baseResult,
       action: 'wait',
-      reason: `Защита от падающего ножа: ${ta.knife.reason} — ждём откуп`,
+      reason: en
+        ? `Falling-knife guard: ${ta.knife.reason} — waiting for absorption`
+        : `Защита от падающего ножа: ${ta.knife.reason} — ждём откуп`,
     };
   }
 
   // 6) Active Sell-Cascade Orderflow Veto
   if (ta.orderflow.pressure === 'dumping' && ta.orderflow.samples >= 5 && !ta.bounce.pinBarBull) {
+    const buyPct = Math.round(ta.orderflow.buyVolRatio * 100);
     return {
       ...baseResult,
       action: 'wait',
-      reason: `Слив в ленте сделок (buy ${Math.round(ta.orderflow.buyVolRatio * 100)}%) — ждём поглощение продавца`,
+      reason: en
+        ? `Sell cascade on tape (buy ${buyPct}%) — waiting for buyer absorption`
+        : `Слив в ленте сделок (buy ${buyPct}%) — ждём поглощение продавца`,
     };
   }
 
@@ -445,12 +492,14 @@ export function evaluateStrategy({
     return {
       ...baseResult,
       action: 'wait',
-      reason: `Перекупленность (RSI ${ta.rsi14}) — не догоняем памп`,
+      reason: en
+        ? `Overbought (RSI ${ta.rsi14}) — not chasing pump`
+        : `Перекупленность (RSI ${ta.rsi14}) — не догоняем памп`,
     };
   }
 
   if (room < 0.5) {
-    return { ...baseResult, action: 'wait', reason: 'Лимит USDT исчерпан' };
+    return { ...baseResult, action: 'wait', reason: en ? 'USDT limit reached' : 'Лимит USDT исчерпан' };
   }
 
   // 8) Precision Sniper Confluence Signals ("Тонкие места покупки")
@@ -469,7 +518,9 @@ export function evaluateStrategy({
       return {
         ...baseResult,
         action: 'wait',
-        reason: `Тренд-стратегия ждёт аптренд (сейчас: ${ta.trend}, 1h: ${ta.htfTrend}, RSI ${ta.rsi14 ?? 'n/a'})`,
+        reason: en
+          ? `Trend strategy waiting for uptrend (now: ${ta.trend}, 1h: ${ta.htfTrend}, RSI ${ta.rsi14 ?? 'n/a'})`
+          : `Тренд-стратегия ждёт аптренд (сейчас: ${ta.trend}, 1h: ${ta.htfTrend}, RSI ${ta.rsi14 ?? 'n/a'})`,
       };
     }
     const nearEma = ta.ema9 != null && price <= ta.ema9 * 1.006;
@@ -480,13 +531,17 @@ export function evaluateStrategy({
         fraction: legFrac,
         orderUsd: econ.effectiveOrderUsd,
         confidence: 0.90,
-        reason: `Тренд-снайпер на откате −${dropFromHigh.toFixed(1)}% · EMA9>EMA21${nearSupport ? ' · у поддержки' : ''} · RSI ${ta.rsi14 ?? 'n/a'} · запас +${econ.expectedNetPct.toFixed(1)}%`,
+        reason: en
+          ? `Trend-sniper pullback −${dropFromHigh.toFixed(1)}% · EMA9>EMA21${nearSupport ? ' · near support' : ''} · RSI ${ta.rsi14 ?? 'n/a'} · net edge +${econ.expectedNetPct.toFixed(1)}%`
+          : `Тренд-снайпер на откате −${dropFromHigh.toFixed(1)}% · EMA9>EMA21${nearSupport ? ' · у поддержки' : ''} · RSI ${ta.rsi14 ?? 'n/a'} · запас +${econ.expectedNetPct.toFixed(1)}%`,
       };
     }
     return {
       ...baseResult,
       action: 'wait',
-      reason: `Аптренд · ждём откат к EMA/поддержке (сейчас −${dropFromHigh.toFixed(2)}%, RSI ${ta.rsi14 ?? 'n/a'})`,
+      reason: en
+        ? `Uptrend · waiting for pullback to EMA/support (now −${dropFromHigh.toFixed(2)}%, RSI ${ta.rsi14 ?? 'n/a'})`
+        : `Аптренд · ждём откат к EMA/поддержке (сейчас −${dropFromHigh.toFixed(2)}%, RSI ${ta.rsi14 ?? 'n/a'})`,
     };
   }
 
@@ -498,13 +553,17 @@ export function evaluateStrategy({
         fraction: legFrac,
         orderUsd: econ.effectiveOrderUsd,
         confidence: 0.84,
-        reason: `DCA вход #1: откат −${dropFromHigh.toFixed(2)}% · RSI ${ta.rsi14 ?? 'n/a'}${nearSupport ? ' · поддержка' : ''} · издержки ${econ.totalRoundTripCostPct.toFixed(1)}%`,
+        reason: en
+          ? `DCA entry #1: pullback −${dropFromHigh.toFixed(2)}% · RSI ${ta.rsi14 ?? 'n/a'}${nearSupport ? ' · support' : ''} · cost ${econ.totalRoundTripCostPct.toFixed(1)}%`
+          : `DCA вход #1: откат −${dropFromHigh.toFixed(2)}% · RSI ${ta.rsi14 ?? 'n/a'}${nearSupport ? ' · поддержка' : ''} · издержки ${econ.totalRoundTripCostPct.toFixed(1)}%`,
       };
     }
     return {
       ...baseResult,
       action: 'wait',
-      reason: `DCA ждёт откат −${cfg.buyDropPct}% с подтверждением (сейчас −${dropFromHigh.toFixed(2)}%, RSI ${ta.rsi14 ?? 'n/a'})`,
+      reason: en
+        ? `DCA waiting for −${cfg.buyDropPct}% pullback with confirmation (now −${dropFromHigh.toFixed(2)}%, RSI ${ta.rsi14 ?? 'n/a'})`
+        : `DCA ждёт откат −${cfg.buyDropPct}% с подтверждением (сейчас −${dropFromHigh.toFixed(2)}%, RSI ${ta.rsi14 ?? 'n/a'})`,
     };
   }
 
@@ -514,36 +573,40 @@ export function evaluateStrategy({
 
   if (dropFromHigh >= cfg.buyDropPct) {
     score += 2.0;
-    reasons.push(`откат −${dropFromHigh.toFixed(1)}%`);
+    reasons.push(en ? `pullback −${dropFromHigh.toFixed(1)}%` : `откат −${dropFromHigh.toFixed(1)}%`);
   }
   if (ta.divergence.bullish) {
     score += 2.5;
-    reasons.push(ta.divergence.detail || 'бычья дивергенция RSI');
+    reasons.push(ta.divergence.detail || (en ? 'bullish RSI divergence' : 'бычья дивергенция RSI'));
   }
   if (nearSupport && ta.bounce.pinBarBull) {
     score += 2.5;
-    reasons.push('выкуп прокола у поддержки (Pin-Bar)');
+    reasons.push(en ? 'support sweep absorption (Pin-Bar)' : 'выкуп прокола у поддержки (Pin-Bar)');
   } else if (nearSupport) {
     score += 1.5;
-    reasons.push(`у поддержки S1 (${ta.sr.distToSupportPct >= 0 ? '+' : ''}${ta.sr.distToSupportPct}%)`);
+    reasons.push(en
+      ? `near S1 support (${ta.sr.distToSupportPct >= 0 ? '+' : ''}${ta.sr.distToSupportPct}%)`
+      : `у поддержки S1 (${ta.sr.distToSupportPct >= 0 ? '+' : ''}${ta.sr.distToSupportPct}%)`);
   } else if (ta.bounce.pinBarBull) {
     score += 1.5;
-    reasons.push('длинная нижняя тень (выкуп)');
+    reasons.push(en ? 'long lower wick (absorption)' : 'длинная нижняя тень (выкуп)');
   }
   if (rsiOversold) {
     score += 2.0;
-    reasons.push(`RSI перепродан (${ta.rsi14})`);
+    reasons.push(en ? `oversold RSI (${ta.rsi14})` : `RSI перепродан (${ta.rsi14})`);
   } else if (rsiGood) {
     score += 1.0;
     reasons.push(`RSI ${ta.rsi14 ?? 'n/a'}`);
   }
   if (nearLowerBb) {
     score += 1.0;
-    reasons.push(ta.bb.squeeze ? 'сжатие BB + нижняя граница' : 'нижняя полоса BB');
+    reasons.push(ta.bb.squeeze
+      ? (en ? 'BB squeeze + lower band' : 'сжатие BB + нижняя граница')
+      : (en ? 'lower BB band' : 'нижняя полоса BB'));
   }
   if (macdTurn) {
     score += 1.5;
-    reasons.push('разворот MACD вверх');
+    reasons.push(en ? 'MACD turning up' : 'разворот MACD вверх');
   }
   if (stochTurn) {
     score += 1.0;
@@ -551,19 +614,20 @@ export function evaluateStrategy({
   }
   if (belowVwap) {
     score += 1.0;
-    reasons.push(`ниже VWAP (${ta.vwap.devPct}%)`);
+    reasons.push(en ? `below VWAP (${ta.vwap.devPct}%)` : `ниже VWAP (${ta.vwap.devPct}%)`);
   }
   if (buyersIn) {
     score += 1.5;
-    reasons.push(`приток покупок (${Math.round(ta.orderflow.buyVolRatio * 100)}%)`);
+    const buyPct = Math.round(ta.orderflow.buyVolRatio * 100);
+    reasons.push(en ? `buy inflow (${buyPct}%)` : `приток покупок (${buyPct}%)`);
   }
   if (ta.trend === 'uptrend') {
     score += 1.0;
-    reasons.push('аптренд');
+    reasons.push(en ? 'uptrend' : 'аптренд');
   }
   if (ta.bounce.confirmed && !ta.bounce.pinBarBull) {
     score += 1.0;
-    reasons.push('отскок подтверждён');
+    reasons.push(en ? 'bounce confirmed' : 'отскок подтверждён');
   }
 
   // Higher-timeframe macro downtrend requires stronger sniper proof
@@ -580,13 +644,17 @@ export function evaluateStrategy({
       fraction: legFrac,
       orderUsd: econ.effectiveOrderUsd,
       confidence: Number(Math.min(0.97, 0.58 + score * 0.05).toFixed(2)),
-      reason: `Снайпер-вход (${reasons.slice(0, 4).join(', ')}) · запас +${econ.expectedNetPct.toFixed(1)}%`,
+      reason: en
+        ? `Sniper entry (${reasons.slice(0, 4).join(', ')}) · net edge +${econ.expectedNetPct.toFixed(1)}%`
+        : `Снайпер-вход (${reasons.slice(0, 4).join(', ')}) · запас +${econ.expectedNetPct.toFixed(1)}%`,
     };
   }
 
   return {
     ...baseResult,
     action: 'wait',
-    reason: `Поиск тонкого входа · откат −${dropFromHigh.toFixed(2)}% / −${cfg.buyDropPct}% · RSI ${ta.rsi14 ?? 'n/a'} · тренд ${ta.trend} · очки ${score.toFixed(1)}/${minScore}`,
+    reason: en
+      ? `Scanning precision entry · dip −${dropFromHigh.toFixed(2)}% / −${cfg.buyDropPct}% · RSI ${ta.rsi14 ?? 'n/a'} · trend ${ta.trend} · score ${score.toFixed(1)}/${minScore}`
+      : `Поиск тонкого входа · откат −${dropFromHigh.toFixed(2)}% / −${cfg.buyDropPct}% · RSI ${ta.rsi14 ?? 'n/a'} · тренд ${ta.trend} · очки ${score.toFixed(1)}/${minScore}`,
   };
 }

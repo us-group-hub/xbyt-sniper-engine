@@ -288,7 +288,8 @@ export function detectSupportResistance(candles, lookback = 48) {
  * - Bullish: Price makes lower/equal low while RSI makes a noticeably higher low (RSI < 46).
  * - Bearish: Price makes higher/equal high while RSI makes a noticeably lower high (RSI > 60).
  */
-export function detectRsiDivergence(candles, rsiArr) {
+export function detectRsiDivergence(candles, rsiArr, lang = 'ru') {
+  const en = lang === 'en';
   if (!Array.isArray(candles) || !Array.isArray(rsiArr) || candles.length < 20) {
     return { bullish: false, bearish: false, detail: '' };
   }
@@ -327,7 +328,9 @@ export function detectRsiDivergence(candles, rsiArr) {
       if (b.i - a.i < 3) continue;
       if (b.i >= n - 4 && b.p <= a.p * 1.004 && b.r >= a.r + 2.5 && b.r <= 46) {
         bullish = true;
-        detail = `бычья дивергенция RSI (${a.r.toFixed(0)}→${b.r.toFixed(0)})`;
+        detail = en
+          ? `bullish RSI divergence (${a.r.toFixed(0)}→${b.r.toFixed(0)})`
+          : `бычья дивергенция RSI (${a.r.toFixed(0)}→${b.r.toFixed(0)})`;
       }
       break;
     }
@@ -340,7 +343,9 @@ export function detectRsiDivergence(candles, rsiArr) {
       if (b.i - a.i < 3) continue;
       if (b.i >= n - 4 && b.p >= a.p * 0.996 && b.r <= a.r - 2.5 && b.r >= 58) {
         bearish = true;
-        detail = detail || `медвежья дивергенция RSI (${a.r.toFixed(0)}→${b.r.toFixed(0)})`;
+        detail = detail || (en
+          ? `bearish RSI divergence (${a.r.toFixed(0)}→${b.r.toFixed(0)})`
+          : `медвежья дивергенция RSI (${a.r.toFixed(0)}→${b.r.toFixed(0)})`);
       }
       break;
     }
@@ -362,7 +367,8 @@ export function swingLow(candles, lookback = 20) {
 }
 
 /** Detect a "falling knife" (active panic dump with no buyer absorption yet). */
-export function detectFallingKnife(candles, atrPctVal) {
+export function detectFallingKnife(candles, atrPctVal, lang = 'ru') {
+  const en = lang === 'en';
   if (!Array.isArray(candles) || candles.length < 4) {
     return { isKnife: false, drop3Pct: 0, reason: '' };
   }
@@ -392,7 +398,9 @@ export function detectFallingKnife(candles, atrPctVal) {
     drop3Pct: Number(drop3.toFixed(2)),
     redStreak,
     lowerWickRatio: Number(lowerWickRatio.toFixed(2)),
-    reason: isKnife ? `резкое падение ${drop3.toFixed(1)}% без отскока` : '',
+    reason: isKnife
+      ? (en ? `sharp drop ${drop3.toFixed(1)}% with no bounce` : `резкое падение ${drop3.toFixed(1)}% без отскока`)
+      : '',
   };
 }
 
@@ -502,10 +510,11 @@ export function analyzeCandles(rawCandles, liveSpotPrice = 0, opts = {}) {
   const stochRsi = computeStochRsi(rsiArr, 14, 3, 3);
   const vwap = computeVwap(candles, 36);
   const sr = detectSupportResistance(candles, 48);
-  const divergence = detectRsiDivergence(candles, rsiArr);
+  const lang = opts && opts.lang === 'en' ? 'en' : 'ru';
+  const divergence = detectRsiDivergence(candles, rsiArr, lang);
   const hi20 = swingHigh(candles, 20);
   const lo20 = swingLow(candles, 20);
-  const knife = detectFallingKnife(candles, atrPct);
+  const knife = detectFallingKnife(candles, atrPct, lang);
   const bounce = detectBounceConfirmation(candles, rsiArr);
   const orderflow = analyzeOrderflow(opts && opts.recentTrades);
 

@@ -101,6 +101,7 @@ async function runOneCycle(cycleNum) {
       settings: job.settings,
       risk: job.risk,
       gasOneLegUsd: job.gasOneLegUsd,
+      lang: job.lang === 'en' ? 'en' : 'ru',
     });
 
     const isActionable = ['buy', 'add', 'sell'].includes(decision.action) || Boolean(decision.circuitBreaker);
