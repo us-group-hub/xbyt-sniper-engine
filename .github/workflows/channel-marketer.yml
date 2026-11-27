@@ -1,0 +1,60 @@
+name: XBYT Channel Marketer (RU Telegram + EN X/dlvr.it Feed)
+
+# Completely separate logic from user trading ticks!
+# Publishes Russian crypto-marketer posts to https://t.me/xbyt_org (@xbyt_org)
+# and updates English RSS (docs/feed-en.xml) for free dlvr.it -> https://x.com/xbyt_org cross-posting.
+on:
+  schedule:
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview only without sending to @xbyt_org (1 = dry run, 0 = live)'
+        required: false
+        default: '0'
+      force_rubric:
+        description: 'Optional rubric override (market_pulse|creator_launchpad|sniper_bot|ecosystem_tools|xbyt_utility)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xbyt-channel-marketer
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run @xbyt_org Marketer & Generate EN/RU RSS Feeds
+        env:
+          XBYT_WORKER_URL: ${{ secrets.XBYT_WORKER_URL }}
+          XBYT_WORKER_SECRET: ${{ secrets.XBYT_WORKER_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: '@xbyt_org'
+          DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+          FORCE_RUBRIC: ${{ github.event.inputs.force_rubric || '' }}
+        run: node src/marketer.mjs
+
+      - name: Commit updated RSS & JSON feeds for dlvr.it -> X (x.com/xbyt_org)
+        run: |
+          git config user.name "XBYT Marketer Bot"
+          git config user.email "57330256+us-group-hub@users.noreply.github.com"
+          git add docs/feed.xml docs/feed-en.xml docs/feed-ru.xml docs/signals.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update XBYT live market pulse & EN/RU RSS feeds"
+            git push
+          else
+            echo "Feeds unchanged"
+          fi

@@ -1,0 +1,14 @@
+{
+  "name": "xbyt-sniper-engine",
+  "version": "4.0.0",
+  "description": "XBYT.org On-Demand Quantitative Crypto Sniper Engine (TRON & TON/GRAM) + Automated @xbyt_org Channel Marketer & RSS Feed",
+  "type": "module",
+  "scripts": {
+    "sniper": "node src/sniper_runner.mjs",
+    "marketer": "node src/marketer.mjs",
+    "test": "node tests/test_all.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

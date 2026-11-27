@@ -1,0 +1,43 @@
+name: XBYT On-Demand Sniper Trader v4.0
+
+# Strictly event-driven: ZERO constant cron ticks!
+# Dispatched by Cloudflare Vault ONLY when a user clicks "Start pair" in @mytradixbot.
+# Exits in <2s when 0 active pairs remain; self-chains seamlessly ONLY while active pairs exist.
+on:
+  workflow_dispatch:
+    inputs:
+      trigger_reason:
+        description: 'Reason for waking the Sniper Engine'
+        required: false
+        default: 'manual'
+      once:
+        description: 'Run single diagnostic cycle only (1 = yes, 0 = 40m active loop)'
+        required: false
+        default: '0'
+
+concurrency:
+  group: xbyt-sniper-active-loop
+  cancel-in-progress: false
+
+jobs:
+  sniper-loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Checkout engine
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run On-Demand Super-Analyst Sniper Loop
+        env:
+          XBYT_WORKER_URL: ${{ secrets.XBYT_WORKER_URL }}
+          XBYT_WORKER_SECRET: ${{ secrets.XBYT_WORKER_SECRET }}
+          GH_DISPATCH_PAT: ${{ secrets.GH_DISPATCH_PAT }}
+          SNIPER_CYCLE_SEC: '45'
+          SNIPER_RUNTIME_MIN: '40'
+          SNIPER_ONCE: ${{ github.event.inputs.once || '0' }}
+        run: node src/sniper_runner.mjs
