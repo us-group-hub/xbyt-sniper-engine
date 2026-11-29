@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-11-29T07:25:35.005Z",
+  "updatedAt": "2026-11-29T20:30:01.238Z",
   "channel": "@xbyt_org",
   "xAccount": "https://x.com/xbyt_org",
   "dlvrItFeedEn": "https://us-group-hub.github.io/xbyt-sniper-engine/feed-en.xml",
   "nativeUsd": {
     "ton": 1.6,
-    "trx": 0.3004
+    "trx": 0.2989
   },
   "xbyt": {
     "tron": {
@@ -15,8 +15,8 @@
       "trend": "ranging"
     },
     "ton": {
-      "priceUsd": 0.00003535796013494435,
-      "liquidityUsd": 90.51618853,
+      "priceUsd": 0.00003543412659905307,
+      "liquidityUsd": 90.610552976,
       "rsi14": 100,
       "trend": "ranging"
     }
@@ -27,11 +27,22 @@
       "EQDD34ug_1VvFnsqg0WPRyznwf5l2r-Na10_hsM--0ijEYSs",
       "TPDi5RCC9JTcvhfmjapRUyGi8BMuKAFuJi"
     ],
-    "lastPostAt": 1795937134796,
-    "lastRubric": "xbyt_utility",
-    "lastMessageId": 198
+    "lastPostAt": 1795984200953,
+    "lastRubric": "market_pulse",
+    "lastMessageId": 199
   },
   "items": [
+    {
+      "guid": "xbyt-market_pulse-1795984201238",
+      "title": "Пульс рынка XBYT (TRON & TON/GRAM) — 2026-11-29",
+      "enTitle": "XBYT Live On-Chain Market Pulse — TRON & TON/GRAM",
+      "link": "https://xbyt.org/trade",
+      "description": "Пульс рынка XBYT.org: XBYT TRON $0.00002151 · XBYT TON/GRAM $0.00003543. Свопы USDT/TRX и USDT/GRAM на https://xbyt.org/trade",
+      "enTweet": "📡 XBYT On-Chain Pulse: TRON $0.00002151 (Accumulation) | TON/GRAM $0.00003543 (Accumulation). Direct non-custodial swaps & LP pools in USDT/TRX (TRON) and USDT/GRAM (TON) with 0% platform fee! #XBYT #TRON #TON #GRAM #DeFi",
+      "rubric": "market_pulse",
+      "pubDate": "Sun, 29 Nov 2026 20:30:01 GMT",
+      "isoDate": "2026-11-29T20:30:01.238Z"
+    },
     {
       "guid": "xbyt-xbyt_utility-1795937135006",
       "title": "Токен XBYT (TRON + TON/GRAM): прозрачность, стейкинг и экономика платформы",
