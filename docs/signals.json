@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-01T02:00:57.209Z",
+  "updatedAt": "2026-12-02T02:25:38.237Z",
   "channel": "@xbyt_org",
   "xAccount": "https://x.com/xbyt_org",
   "dlvrItFeedEn": "https://us-group-hub.github.io/xbyt-sniper-engine/feed-en.xml",
   "nativeUsd": {
     "ton": 1.6,
-    "trx": 0.2869
+    "trx": 0.2895
   },
   "xbyt": {
     "tron": {
@@ -16,7 +16,7 @@
     },
     "ton": {
       "priceUsd": 0.00003543412659905307,
-      "liquidityUsd": 90.58815703,
+      "liquidityUsd": 90.592781294,
       "rsi14": 50,
       "trend": "ranging"
     }
@@ -27,11 +27,22 @@
       "EQDD34ug_1VvFnsqg0WPRyznwf5l2r-Na10_hsM--0ijEYSs",
       "TPDi5RCC9JTcvhfmjapRUyGi8BMuKAFuJi"
     ],
-    "lastPostAt": 1796090456917,
-    "lastRubric": "sniper_bot",
-    "lastMessageId": 201
+    "lastPostAt": 1796178337905,
+    "lastRubric": "ecosystem_tools",
+    "lastMessageId": 202
   },
   "items": [
+    {
+      "guid": "xbyt-ecosystem_tools-1796178338237",
+      "title": "Экосистема XBYT.org: DEX, P2P, Merchant API и Web3-игры 100% On-Chain",
+      "enTitle": "XBYT.org Ecosystem: 100% On-Chain DEX, P2P, Merchant API & Web3 Games",
+      "link": "https://xbyt.org",
+      "description": "Экосистема XBYT.org: 100% On-Chain DEX (TRON & TON/GRAM), P2P, Merchant API для приёма криптоплатежей и Web3-игры. https://xbyt.org",
+      "enTweet": "🌐 XBYT.org is a 100% non-custodial on-chain crypto suite on TRON & TON/GRAM: Dual-quote DEX swaps & pools, P2P marketplace, Merchant Checkout API + WordPress plugin, and token-powered Web3 games. #XBYT #DeFi #Web3 #Payments",
+      "rubric": "ecosystem_tools",
+      "pubDate": "Wed, 02 Dec 2026 02:25:38 GMT",
+      "isoDate": "2026-12-02T02:25:38.237Z"
+    },
     {
       "guid": "xbyt-sniper_bot-1796090457209",
       "title": "Снайпер-бот @mytradixbot v4.0: ловит тонкие точки входа на TRON и TON",
