@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-02T02:25:38.237Z",
+  "updatedAt": "2026-12-03T07:16:05.863Z",
   "channel": "@xbyt_org",
   "xAccount": "https://x.com/xbyt_org",
   "dlvrItFeedEn": "https://us-group-hub.github.io/xbyt-sniper-engine/feed-en.xml",
   "nativeUsd": {
     "ton": 1.6,
-    "trx": 0.2895
+    "trx": 0.2896
   },
   "xbyt": {
     "tron": {
@@ -16,7 +16,7 @@
     },
     "ton": {
       "priceUsd": 0.00003543412659905307,
-      "liquidityUsd": 90.592781294,
+      "liquidityUsd": 90.542367747,
       "rsi14": 50,
       "trend": "ranging"
     }
@@ -27,11 +27,22 @@
       "EQDD34ug_1VvFnsqg0WPRyznwf5l2r-Na10_hsM--0ijEYSs",
       "TPDi5RCC9JTcvhfmjapRUyGi8BMuKAFuJi"
     ],
-    "lastPostAt": 1796178337905,
-    "lastRubric": "ecosystem_tools",
-    "lastMessageId": 202
+    "lastPostAt": 1796282165479,
+    "lastRubric": "xbyt_utility",
+    "lastMessageId": 203
   },
   "items": [
+    {
+      "guid": "xbyt-xbyt_utility-1796282165864",
+      "title": "Токен XBYT (TRON + TON/GRAM): прозрачность, стейкинг и экономика платформы",
+      "enTitle": "XBYT Token (TRON & TON/GRAM): Real-Yield Staking, Burn & Full On-Chain Proof",
+      "link": "https://xbyt.org/trade",
+      "description": "Токен XBYT работает в двух сетях: TRON (TPDi5RCC9JTcvhfmjapRUyGi8BMuKAFuJi) и TON/GRAM (EQDD34ug_1VvFnsqg0WPRyznwf5l2r-Na10_hsM--0ijEYSs). Проверяемые пулы на SunSwap и STON.fi: https://xbyt.org/trade",
+      "enTweet": "💎 $XBYT powers the entire XBYT.org ecosystem across TRON & TON/GRAM: token listing, promotions, Web3 games, deflationary burn & real-yield staking architecture. Verify live pools on SunSwap & STON.fi! #XBYT #TRON #TON #GRAM",
+      "rubric": "xbyt_utility",
+      "pubDate": "Thu, 03 Dec 2026 07:16:05 GMT",
+      "isoDate": "2026-12-03T07:16:05.863Z"
+    },
     {
       "guid": "xbyt-ecosystem_tools-1796178338237",
       "title": "Экосистема XBYT.org: DEX, P2P, Merchant API и Web3-игры 100% On-Chain",
