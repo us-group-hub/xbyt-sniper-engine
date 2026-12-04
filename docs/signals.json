@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T07:56:05.569Z",
+  "updatedAt": "2026-12-04T20:49:45.369Z",
   "channel": "@xbyt_org",
   "xAccount": "https://x.com/xbyt_org",
   "dlvrItFeedEn": "https://us-group-hub.github.io/xbyt-sniper-engine/feed-en.xml",
@@ -17,11 +17,22 @@
       "EQDD34ug_1VvFnsqg0WPRyznwf5l2r-Na10_hsM--0ijEYSs",
       "TPDi5RCC9JTcvhfmjapRUyGi8BMuKAFuJi"
     ],
-    "lastPostAt": 1796370965222,
-    "lastRubric": "market_pulse",
-    "lastMessageId": 204
+    "lastPostAt": 1796417385047,
+    "lastRubric": "creator_launchpad",
+    "lastMessageId": 205
   },
   "items": [
+    {
+      "guid": "xbyt-creator_launchpad-1796417385370",
+      "title": "Запустите свой токен на TRON или TON/GRAM — XBYT.org",
+      "enTitle": "Launch your TRC-20 or TON/GRAM Jetton token in 2 minutes on XBYT.org",
+      "link": "https://xbyt.org/create_coin",
+      "description": "Запустите токен на TRON (TRC-20) или TON/GRAM (Jetton) на XBYT.org: 0% комиссия платформы на свопы, пары USDT/TRX и USDT/GRAM, встроенный Airdrop. https://xbyt.org/create_coin",
+      "enTweet": "🛠️ Launching a token on TRON (TRC-20) or TON/GRAM (Jetton)? Ship in 2 min on XBYT.org: 0% platform swap fee, dual USDT/TRX & USDT/GRAM pairs, built-in Airdrop + instant @mytradixbot tracking! #XBYT #TRON #TON #Web3",
+      "rubric": "creator_launchpad",
+      "pubDate": "Fri, 04 Dec 2026 20:49:45 GMT",
+      "isoDate": "2026-12-04T20:49:45.369Z"
+    },
     {
       "guid": "xbyt-market_pulse-1796370965569",
       "title": "Пульс рынка XBYT (TRON & TON/GRAM) — 2026-12-04",
