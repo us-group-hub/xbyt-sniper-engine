@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T07:43:50.850Z",
+  "updatedAt": "2026-12-05T20:28:32.589Z",
   "channel": "@xbyt_org",
   "xAccount": "https://x.com/xbyt_org",
   "dlvrItFeedEn": "https://us-group-hub.github.io/xbyt-sniper-engine/feed-en.xml",
@@ -17,11 +17,22 @@
       "EQDD34ug_1VvFnsqg0WPRyznwf5l2r-Na10_hsM--0ijEYSs",
       "TPDi5RCC9JTcvhfmjapRUyGi8BMuKAFuJi"
     ],
-    "lastPostAt": 1796456630578,
-    "lastRubric": "sniper_bot",
-    "lastMessageId": 206
+    "lastPostAt": 1796502512327,
+    "lastRubric": "ecosystem_tools",
+    "lastMessageId": 208
   },
   "items": [
+    {
+      "guid": "xbyt-ecosystem_tools-1796502512589",
+      "title": "Экосистема XBYT.org: DEX, P2P, Merchant API и Web3-игры 100% On-Chain",
+      "enTitle": "XBYT.org Ecosystem: 100% On-Chain DEX, P2P, Merchant API & Web3 Games",
+      "link": "https://xbyt.org",
+      "description": "Экосистема XBYT.org: 100% On-Chain DEX (TRON & TON/GRAM), P2P, Merchant API для приёма криптоплатежей и Web3-игры. https://xbyt.org",
+      "enTweet": "🌐 XBYT.org is a 100% non-custodial on-chain crypto suite on TRON & TON/GRAM: Dual-quote DEX swaps & pools, P2P marketplace, Merchant Checkout API + WordPress plugin, and token-powered Web3 games. #XBYT #DeFi #Web3 #Payments",
+      "rubric": "ecosystem_tools",
+      "pubDate": "Sat, 05 Dec 2026 20:28:32 GMT",
+      "isoDate": "2026-12-05T20:28:32.589Z"
+    },
     {
       "guid": "xbyt-sniper_bot-1796456630850",
       "title": "Снайпер-бот @mytradixbot v4.0: ловит тонкие точки входа на TRON и TON",
