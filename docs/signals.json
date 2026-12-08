@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T01:58:34.707Z",
+  "updatedAt": "2026-12-08T18:22:57.494Z",
   "channel": "@xbyt_org",
   "xAccount": "https://x.com/xbyt_org",
   "dlvrItFeedEn": "https://us-group-hub.github.io/xbyt-sniper-engine/feed-en.xml",
@@ -17,11 +17,22 @@
       "EQDD34ug_1VvFnsqg0WPRyznwf5l2r-Na10_hsM--0ijEYSs",
       "TPDi5RCC9JTcvhfmjapRUyGi8BMuKAFuJi"
     ],
-    "lastPostAt": 1796695114411,
-    "lastRubric": "sniper_bot",
-    "lastMessageId": 213
+    "lastPostAt": 1796754177197,
+    "lastRubric": "ecosystem_tools",
+    "lastMessageId": 214
   },
   "items": [
+    {
+      "guid": "xbyt-ecosystem_tools-1796754177494",
+      "title": "Экосистема XBYT.org: DEX, P2P, Merchant API и Web3-игры 100% On-Chain",
+      "enTitle": "XBYT.org Ecosystem: 100% On-Chain DEX, P2P, Merchant API & Web3 Games",
+      "link": "https://xbyt.org",
+      "description": "Экосистема XBYT.org: 100% On-Chain DEX (TRON & TON/GRAM), P2P, Merchant API для приёма криптоплатежей и Web3-игры. https://xbyt.org",
+      "enTweet": "🌐 XBYT.org is a 100% non-custodial on-chain crypto suite on TRON & TON/GRAM: Dual-quote DEX swaps & pools, P2P marketplace, Merchant Checkout API + WordPress plugin, and token-powered Web3 games. #XBYT #DeFi #Web3 #Payments",
+      "rubric": "ecosystem_tools",
+      "pubDate": "Tue, 08 Dec 2026 18:22:57 GMT",
+      "isoDate": "2026-12-08T18:22:57.494Z"
+    },
     {
       "guid": "xbyt-sniper_bot-1796695114707",
       "title": "Снайпер-бот @mytradixbot v4.0: ловит тонкие точки входа на TRON и TON",
@@ -230,17 +241,6 @@
       "rubric": "market_pulse",
       "pubDate": "Fri, 27 Nov 2026 18:16:32 GMT",
       "isoDate": "2026-11-27T18:16:32.200Z"
-    },
-    {
-      "guid": "xbyt-market_pulse-1795803132878",
-      "title": "Пульс рынка XBYT (TRON & TON/GRAM) — 2026-11-27",
-      "enTitle": "XBYT Live On-Chain Market Pulse — TRON & TON/GRAM",
-      "link": "https://xbyt.org/trade",
-      "description": "Пульс рынка XBYT.org: XBYT TRON $0.00002151 · XBYT TON/GRAM $0.00003534. Свопы USDT/TRX и USDT/GRAM на https://xbyt.org/trade",
-      "enTweet": "📡 XBYT On-Chain Pulse: TRON $0.00002151 (Accumulation) | TON/GRAM $0.00003534 (Accumulation). Direct non-custodial swaps & LP pools in USDT/TRX (TRON) and USDT/GRAM (TON) with 0% platform fee! #XBYT #TRON #TON #GRAM #DeFi",
-      "rubric": "market_pulse",
-      "pubDate": "Fri, 27 Nov 2026 18:12:12 GMT",
-      "isoDate": "2026-11-27T18:12:12.878Z"
     }
   ]
 }
