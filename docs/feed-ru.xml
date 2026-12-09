@@ -5,7 +5,14 @@
     <link>https://xbyt.org</link>
     <description>Живые листинги, свопы TRON и TON/GRAM и обновления экосистемы XBYT.org</description>
     <language>ru</language>
-    <lastBuildDate>Tue, 08 Dec 2026 18:22:57 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 11:19:34 GMT</lastBuildDate>
+    <item>
+      <title>Токен XBYT (TRON + TON/GRAM): прозрачность, стейкинг и экономика платформы</title>
+      <link>https://xbyt.org/trade</link>
+      <guid isPermaLink="false">xbyt-xbyt_utility-1796815174561</guid>
+      <pubDate>Wed, 09 Dec 2026 11:19:34 GMT</pubDate>
+      <description>Токен XBYT работает в двух сетях: TRON (TPDi5RCC9JTcvhfmjapRUyGi8BMuKAFuJi) и TON/GRAM (EQDD34ug_1VvFnsqg0WPRyznwf5l2r-Na10_hsM--0ijEYSs). Проверяемые пулы на SunSwap и STON.fi: https://xbyt.org/trade</description>
+    </item>
     <item>
       <title>Экосистема XBYT.org: DEX, P2P, Merchant API и Web3-игры 100% On-Chain</title>
       <link>https://xbyt.org</link>
@@ -137,13 +144,6 @@
       <link>https://xbyt.org/trade</link>
       <guid isPermaLink="false">xbyt-market_pulse-1795806024799</guid>
       <pubDate>Fri, 27 Nov 2026 19:00:24 GMT</pubDate>
-      <description>Пульс рынка XBYT.org: XBYT TRON $0.00002151 · XBYT TON/GRAM $0.00003534. Свопы USDT/TRX и USDT/GRAM на https://xbyt.org/trade</description>
-    </item>
-    <item>
-      <title>Пульс рынка XBYT (TRON &amp; TON/GRAM) — 2026-11-27</title>
-      <link>https://xbyt.org/trade</link>
-      <guid isPermaLink="false">xbyt-market_pulse-1795803392200</guid>
-      <pubDate>Fri, 27 Nov 2026 18:16:32 GMT</pubDate>
       <description>Пульс рынка XBYT.org: XBYT TRON $0.00002151 · XBYT TON/GRAM $0.00003534. Свопы USDT/TRX и USDT/GRAM на https://xbyt.org/trade</description>
     </item>
   </channel>
