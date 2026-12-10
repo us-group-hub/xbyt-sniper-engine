@@ -5,7 +5,14 @@
     <link>https://xbyt.org</link>
     <description>Live TRON &amp; TON/GRAM DEX listings, market pulse, and Sniper v4.0 updates from XBYT.org</description>
     <language>en</language>
-    <lastBuildDate>Wed, 09 Dec 2026 11:19:34 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 02:59:36 GMT</lastBuildDate>
+    <item>
+      <title>XBYT Live On-Chain Market Pulse — TRON &amp; TON/GRAM</title>
+      <link>https://xbyt.org/trade</link>
+      <guid isPermaLink="false">xbyt-market_pulse-1796871576961</guid>
+      <pubDate>Thu, 10 Dec 2026 02:59:36 GMT</pubDate>
+      <description>📡 XBYT On-Chain Pulse: TRON SunSwap | TON STON.fi. Direct non-custodial swaps &amp; LP pools in USDT/TRX (TRON) and USDT/GRAM (TON) with 0% platform fee! #XBYT #TRON #TON #GRAM #DeFi</description>
+    </item>
     <item>
       <title>XBYT Token (TRON &amp; TON/GRAM): Real-Yield Staking, Burn &amp; Full On-Chain Proof</title>
       <link>https://xbyt.org/trade</link>
@@ -138,13 +145,6 @@
       <guid isPermaLink="false">xbyt-creator_launchpad-1795829348857</guid>
       <pubDate>Sat, 28 Nov 2026 01:29:08 GMT</pubDate>
       <description>🛠️ Launching a token on TRON (TRC-20) or TON/GRAM (Jetton)? Ship in 2 min on XBYT.org: 0% platform swap fee, dual USDT/TRX &amp; USDT/GRAM pairs, built-in Airdrop + instant @mytradixbot tracking! #XBYT #TRON #TON #Web3</description>
-    </item>
-    <item>
-      <title>XBYT Live On-Chain Market Pulse — TRON &amp; TON/GRAM</title>
-      <link>https://xbyt.org/trade</link>
-      <guid isPermaLink="false">xbyt-market_pulse-1795806024799</guid>
-      <pubDate>Fri, 27 Nov 2026 19:00:24 GMT</pubDate>
-      <description>📡 XBYT On-Chain Pulse: TRON $0.00002151 (Accumulation) | TON/GRAM $0.00003534 (Accumulation). Direct non-custodial swaps &amp; LP pools in USDT/TRX (TRON) and USDT/GRAM (TON) with 0% platform fee! #XBYT #TRON #TON #GRAM #DeFi</description>
     </item>
   </channel>
 </rss>
