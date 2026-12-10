@@ -5,7 +5,14 @@
     <link>https://xbyt.org</link>
     <description>Живые листинги, свопы TRON и TON/GRAM и обновления экосистемы XBYT.org</description>
     <language>ru</language>
-    <lastBuildDate>Thu, 10 Dec 2026 02:59:36 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 22:40:32 GMT</lastBuildDate>
+    <item>
+      <title>Запустите свой токен на TRON или TON/GRAM — XBYT.org</title>
+      <link>https://xbyt.org/create_coin</link>
+      <guid isPermaLink="false">xbyt-creator_launchpad-1796942432242</guid>
+      <pubDate>Thu, 10 Dec 2026 22:40:32 GMT</pubDate>
+      <description>Запустите токен на TRON (TRC-20) или TON/GRAM (Jetton) на XBYT.org: 0% комиссия платформы на свопы, пары USDT/TRX и USDT/GRAM, встроенный Airdrop. https://xbyt.org/create_coin</description>
+    </item>
     <item>
       <title>Пульс рынка XBYT (TRON &amp; TON/GRAM) — 2026-12-10</title>
       <link>https://xbyt.org/trade</link>
@@ -138,13 +145,6 @@
       <guid isPermaLink="false">xbyt-sniper_bot-1795879804554</guid>
       <pubDate>Sat, 28 Nov 2026 15:30:04 GMT</pubDate>
       <description>Снайпер-бот @mytradixbot v4.0 для TRON и TON/GRAM: RSI-дивергенции, анализ ленты сделок, Net-Edge защита от убытков и бесплатные сигналы без ключей. https://t.me/mytradixbot</description>
-    </item>
-    <item>
-      <title>Запустите свой токен на TRON или TON/GRAM — XBYT.org</title>
-      <link>https://xbyt.org/create_coin</link>
-      <guid isPermaLink="false">xbyt-creator_launchpad-1795829348857</guid>
-      <pubDate>Sat, 28 Nov 2026 01:29:08 GMT</pubDate>
-      <description>Запустите токен на TRON (TRC-20) или TON/GRAM (Jetton) на XBYT.org: 0% комиссия платформы на свопы, пары USDT/TRX и USDT/GRAM, встроенный Airdrop. https://xbyt.org/create_coin</description>
     </item>
   </channel>
 </rss>

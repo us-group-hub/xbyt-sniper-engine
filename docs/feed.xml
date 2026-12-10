@@ -5,7 +5,14 @@
     <link>https://xbyt.org</link>
     <description>Live TRON &amp; TON/GRAM DEX listings, market pulse, and Sniper v4.0 updates from XBYT.org</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 02:59:36 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 22:40:32 GMT</lastBuildDate>
+    <item>
+      <title>Launch your TRC-20 or TON/GRAM Jetton token in 2 minutes on XBYT.org</title>
+      <link>https://xbyt.org/create_coin</link>
+      <guid isPermaLink="false">xbyt-creator_launchpad-1796942432242</guid>
+      <pubDate>Thu, 10 Dec 2026 22:40:32 GMT</pubDate>
+      <description>🛠️ Launching a token on TRON (TRC-20) or TON/GRAM (Jetton)? Ship in 2 min on XBYT.org: 0% platform swap fee, dual USDT/TRX &amp; USDT/GRAM pairs, built-in Airdrop + instant @mytradixbot tracking! #XBYT #TRON #TON #Web3</description>
+    </item>
     <item>
       <title>XBYT Live On-Chain Market Pulse — TRON &amp; TON/GRAM</title>
       <link>https://xbyt.org/trade</link>
@@ -138,13 +145,6 @@
       <guid isPermaLink="false">xbyt-sniper_bot-1795879804554</guid>
       <pubDate>Sat, 28 Nov 2026 15:30:04 GMT</pubDate>
       <description>🎯 Meet @mytradixbot v4.0 for TRON &amp; TON/GRAM: multi-TF RSI divergence, live swap orderflow, Pivot S/R sniper entries, scaled TP + Net-Edge fee guard. Free zero-key signals mode live now! #XBYT #CryptoBot #DeFi #TON #TRON</description>
-    </item>
-    <item>
-      <title>Launch your TRC-20 or TON/GRAM Jetton token in 2 minutes on XBYT.org</title>
-      <link>https://xbyt.org/create_coin</link>
-      <guid isPermaLink="false">xbyt-creator_launchpad-1795829348857</guid>
-      <pubDate>Sat, 28 Nov 2026 01:29:08 GMT</pubDate>
-      <description>🛠️ Launching a token on TRON (TRC-20) or TON/GRAM (Jetton)? Ship in 2 min on XBYT.org: 0% platform swap fee, dual USDT/TRX &amp; USDT/GRAM pairs, built-in Airdrop + instant @mytradixbot tracking! #XBYT #TRON #TON #Web3</description>
     </item>
   </channel>
 </rss>
