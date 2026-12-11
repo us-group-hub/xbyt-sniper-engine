@@ -5,7 +5,14 @@
     <link>https://xbyt.org</link>
     <description>Live TRON &amp; TON/GRAM DEX listings, market pulse, and Sniper v4.0 updates from XBYT.org</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 22:40:32 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 15:04:10 GMT</lastBuildDate>
+    <item>
+      <title>XBYT Sniper Bot v4.0 (@mytradixbot): Precision DEX entries on TRON &amp; TON/GRAM</title>
+      <link>https://t.me/mytradixbot</link>
+      <guid isPermaLink="false">xbyt-sniper_bot-1797001450615</guid>
+      <pubDate>Fri, 11 Dec 2026 15:04:10 GMT</pubDate>
+      <description>🎯 Meet @mytradixbot v4.0 for TRON &amp; TON/GRAM: multi-TF RSI divergence, live swap orderflow, Pivot S/R sniper entries, scaled TP + Net-Edge fee guard. Free zero-key signals mode live now! #XBYT #CryptoBot #DeFi #TON #TRON</description>
+    </item>
     <item>
       <title>Launch your TRC-20 or TON/GRAM Jetton token in 2 minutes on XBYT.org</title>
       <link>https://xbyt.org/create_coin</link>
@@ -138,13 +145,6 @@
       <guid isPermaLink="false">xbyt-ecosystem_tools-1795909217766</guid>
       <pubDate>Sat, 28 Nov 2026 23:40:17 GMT</pubDate>
       <description>🌐 XBYT.org is a 100% non-custodial on-chain crypto suite on TRON &amp; TON/GRAM: Dual-quote DEX swaps &amp; pools, P2P marketplace, Merchant Checkout API + WordPress plugin, and token-powered Web3 games. #XBYT #DeFi #Web3 #Payments</description>
-    </item>
-    <item>
-      <title>XBYT Sniper Bot v4.0 (@mytradixbot): Precision DEX entries on TRON &amp; TON/GRAM</title>
-      <link>https://t.me/mytradixbot</link>
-      <guid isPermaLink="false">xbyt-sniper_bot-1795879804554</guid>
-      <pubDate>Sat, 28 Nov 2026 15:30:04 GMT</pubDate>
-      <description>🎯 Meet @mytradixbot v4.0 for TRON &amp; TON/GRAM: multi-TF RSI divergence, live swap orderflow, Pivot S/R sniper entries, scaled TP + Net-Edge fee guard. Free zero-key signals mode live now! #XBYT #CryptoBot #DeFi #TON #TRON</description>
     </item>
   </channel>
 </rss>

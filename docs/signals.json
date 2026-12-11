@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T22:40:32.241Z",
+  "updatedAt": "2026-12-11T15:04:10.615Z",
   "channel": "@xbyt_org",
   "xAccount": "https://x.com/xbyt_org",
   "dlvrItFeedEn": "https://us-group-hub.github.io/xbyt-sniper-engine/feed-en.xml",
@@ -17,11 +17,22 @@
       "EQDD34ug_1VvFnsqg0WPRyznwf5l2r-Na10_hsM--0ijEYSs",
       "TPDi5RCC9JTcvhfmjapRUyGi8BMuKAFuJi"
     ],
-    "lastPostAt": 1796942431936,
-    "lastRubric": "creator_launchpad",
-    "lastMessageId": 218
+    "lastPostAt": 1797001450350,
+    "lastRubric": "sniper_bot",
+    "lastMessageId": 219
   },
   "items": [
+    {
+      "guid": "xbyt-sniper_bot-1797001450615",
+      "title": "Снайпер-бот @mytradixbot v4.0: ловит тонкие точки входа на TRON и TON",
+      "enTitle": "XBYT Sniper Bot v4.0 (@mytradixbot): Precision DEX entries on TRON & TON/GRAM",
+      "link": "https://t.me/mytradixbot",
+      "description": "Снайпер-бот @mytradixbot v4.0 для TRON и TON/GRAM: RSI-дивергенции, анализ ленты сделок, Net-Edge защита от убытков и бесплатные сигналы без ключей. https://t.me/mytradixbot",
+      "enTweet": "🎯 Meet @mytradixbot v4.0 for TRON & TON/GRAM: multi-TF RSI divergence, live swap orderflow, Pivot S/R sniper entries, scaled TP + Net-Edge fee guard. Free zero-key signals mode live now! #XBYT #CryptoBot #DeFi #TON #TRON",
+      "rubric": "sniper_bot",
+      "pubDate": "Fri, 11 Dec 2026 15:04:10 GMT",
+      "isoDate": "2026-12-11T15:04:10.615Z"
+    },
     {
       "guid": "xbyt-creator_launchpad-1796942432242",
       "title": "Запустите свой токен на TRON или TON/GRAM — XBYT.org",
@@ -230,17 +241,6 @@
       "rubric": "ecosystem_tools",
       "pubDate": "Sat, 28 Nov 2026 23:40:17 GMT",
       "isoDate": "2026-11-28T23:40:17.766Z"
-    },
-    {
-      "guid": "xbyt-sniper_bot-1795879804554",
-      "title": "Снайпер-бот @mytradixbot v4.0: ловит тонкие точки входа на TRON и TON",
-      "enTitle": "XBYT Sniper Bot v4.0 (@mytradixbot): Precision DEX entries on TRON & TON/GRAM",
-      "link": "https://t.me/mytradixbot",
-      "description": "Снайпер-бот @mytradixbot v4.0 для TRON и TON/GRAM: RSI-дивергенции, анализ ленты сделок, Net-Edge защита от убытков и бесплатные сигналы без ключей. https://t.me/mytradixbot",
-      "enTweet": "🎯 Meet @mytradixbot v4.0 for TRON & TON/GRAM: multi-TF RSI divergence, live swap orderflow, Pivot S/R sniper entries, scaled TP + Net-Edge fee guard. Free zero-key signals mode live now! #XBYT #CryptoBot #DeFi #TON #TRON",
-      "rubric": "sniper_bot",
-      "pubDate": "Sat, 28 Nov 2026 15:30:04 GMT",
-      "isoDate": "2026-11-28T15:30:04.554Z"
     }
   ]
 }
