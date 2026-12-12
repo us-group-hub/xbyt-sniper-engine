@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T15:04:10.615Z",
+  "updatedAt": "2026-12-12T09:33:23.857Z",
   "channel": "@xbyt_org",
   "xAccount": "https://x.com/xbyt_org",
   "dlvrItFeedEn": "https://us-group-hub.github.io/xbyt-sniper-engine/feed-en.xml",
@@ -15,11 +15,35 @@
   "state": {
     "announcedTokens": [
       "EQDD34ug_1VvFnsqg0WPRyznwf5l2r-Na10_hsM--0ijEYSs",
-      "TPDi5RCC9JTcvhfmjapRUyGi8BMuKAFuJi"
+      "TPDi5RCC9JTcvhfmjapRUyGi8BMuKAFuJi",
+      "63ZHwrt3UikvVWETUZFnKadCnxC83FRFMXQV4uj3xQx1",
+      "TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFR",
+      "TCFLL5dx5ZJdKnWuesXxi1VPwjLVmWZZy9",
+      "So11111111111111111111111111111111111111112",
+      "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "TSSMHYeV2uE9qYH95DqyoCuNCzEL1NvU3S",
+      "TAFjULxiVgT4qWk6UZwjqwZXTSaGaqnVp4",
+      "EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c",
+      "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "TLa2f6VPqDgRE67v1736s7bJ8Ray5wYjU7",
+      "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+      "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "EQA2kCVNwVsil2EM2mB0SkXytxCqQjS4mttjDpnXmwG9T6bO",
+      "TPYmHEhy5n8TCEfYGqW2rPxsghSfzghPDn",
+      "EQC98_qAmNEptUtPc7W6xdHh_ZHrBUFpw5Ft_IzNU20QAJav",
+      "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+      "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+      "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "EQCvxJy4eG8hyHBFsZ7eePxrRsUQSFE_jpptRAYBmcG_DOGS",
+      "EQAvlWFDxGF2lXm67y4yzC17wYKD9A0guwPkMs1gOsM__NOT",
+      "EQD-cvR0Nz6XAyRBvbhz-abTrRC6sI5tvHvvpeQraV9UAAD7",
+      "EQC47093oX5Xhb0xuk2lCr2RhS8rj-vul61u4W2UH5ORmG_O",
+      "EQBZ_cafPyDr5KUTs0aNxh0ZTDhkpEZONmLJA2SNGlLm4Cko"
     ],
-    "lastPostAt": 1797001450350,
+    "lastPostAt": 1797154403837,
     "lastRubric": "sniper_bot",
-    "lastMessageId": 219
+    "lastMessageId": 219,
+    "managedBy": "xbyt-tick-v4.2-live-only"
   },
   "items": [
     {
