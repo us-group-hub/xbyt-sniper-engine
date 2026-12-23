@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-23T13:46:39.182Z",
+  "updatedAt": "2026-12-23T22:55:05.005Z",
   "channel": "@xbyt_org",
   "xAccount": "https://x.com/xbyt_org",
   "dlvrItFeedEn": "https://us-group-hub.github.io/xbyt-sniper-engine/feed-en.xml",
   "nativeUsd": {
-    "ton": 0.7253,
-    "trx": 0.2837
+    "ton": 0.724,
+    "trx": 0.284
   },
   "xbyt": {
     "tron": {
@@ -16,8 +16,8 @@
     },
     "ton": {
       "priceUsd": 0.00003361093429869615,
-      "liquidityUsd": 88.250427088,
-      "rsi14": 27.1,
+      "liquidityUsd": 88.247070732,
+      "rsi14": 22.8,
       "trend": "ranging"
     }
   },
@@ -50,7 +50,7 @@
       "EQC47093oX5Xhb0xuk2lCr2RhS8rj-vul61u4W2UH5ORmG_O",
       "EQBZ_cafPyDr5KUTs0aNxh0ZTDhkpEZONmLJA2SNGlLm4Cko"
     ],
-    "lastPostAt": 1798119997958,
+    "lastPostAt": 1798152903447,
     "lastRubric": "sniper_bot",
     "lastMessageId": 219,
     "managedBy": "xbyt-tick-v4.2-live-only"
